@@ -1,0 +1,67 @@
+@using MyMvcApp.Models
+@model MyMvcApp.Models.Seat
+
+<form id="seat-form" asp-action="AddOrEditSeat" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="PropertyId" class="form-label">Property</label>
+            <select asp-for="PropertyId" class="form-select">
+                <option value="">-- Select Property --</option>
+                @if (ViewBag.GroupedProperties != null)
+                {
+                    foreach (var group in (IEnumerable<IGrouping<string, Property>>)ViewBag.GroupedProperties)
+                    {
+                        <optgroup label="@group.Key">
+                            @foreach (var property in group)
+                            {
+                                // THIS IS THE FIX: The 'selected' attribute is added here
+                                <option value="@property.Id" selected="@(Model.PropertyId == property.Id)">@property.Name</option>
+                            }
+                        </optgroup>
+                    }
+                }
+            </select>
+            <span asp-validation-for="PropertyId" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="SeatNumber" class="form-label">Seat Identifier</label>
+            <input asp-for="SeatNumber" class="form-control" placeholder="e.g., Room 1 - Bed A" />
+            <span asp-validation-for="SeatNumber" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Price" class="form-label">Price (per month)</label>
+            <div class="input-group">
+                <span class="input-group-text">BDT</span>
+                <input asp-for="Price" class="form-control" type="number" step="0.01" />
+            </div>
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="IsAvailable" class="form-label">Status</label>
+            <select asp-for="IsAvailable" class="form-select">
+                <option value="true">Available</option>
+                <option value="false">Booked</option>
+            </select>
+            <span asp-validation-for="IsAvailable" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Add any extra details about the seat..."></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+    </div>
+</form>
+

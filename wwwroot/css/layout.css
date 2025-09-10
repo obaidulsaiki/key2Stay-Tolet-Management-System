@@ -1,0 +1,154 @@
+/* General Body & Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa; /* Light grey background */
+    padding-top: 76px; /* Offset for the fixed navbar */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600; /* Bolder headings */
+}
+
+/* --- Navbar Styling --- */
+.navbar-brand {
+    color: #0d2c54 !important; /* A deep, professional blue */
+    font-size: 1.5rem;
+}
+
+.navbar .nav-item .nav-link {
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease-in-out;
+    padding: 0.5rem 1rem;
+}
+
+.navbar .nav-item .nav-link:hover,
+.navbar .nav-item .nav-link.active {
+    color: #007bff; /* Primary blue for hover/active state */
+}
+
+/* Primary and Outline Buttons in Navbar */
+.navbar .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.navbar .btn-outline-primary {
+    border-color: #007bff;
+    color: #007bff;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-outline-primary:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+
+/* --- Footer Styling --- */
+.footer {
+    background-color: #0d2c54; /* Deep blue to match branding */
+    color: rgba(255, 255, 255, 0.7); /* Soft white text */
+}
+
+.footer h5 {
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Social Media Icons in Footer */
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+
+.social-icons a:hover {
+    background-color: #007bff; /* Primary blue on hover */
+    color: #fff;
+}
+
+/* --- Utility Classes --- */
+.box-shadow { 
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+/* ===================================
+   Homepage Specific Styles
+====================================== */
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(rgba(13, 44, 84, 0.7), rgba(13, 44, 84, 0.7)), url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+    background-size: cover;
+    padding: 120px 0;
+    margin-top: -76px; /* Pulls the section up to fill space left by navbar padding */
+}
+
+.hero-section h1 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.search-form {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+
+/* --- Property Card Styling --- */
+.property-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.property-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.property-card .card-img-top {
+    height: 200px;
+    object-fit: cover; /* Ensures the image covers the area without distortion */
+}
+
+.property-card .card-body {
+    padding: 1.5rem;
+}
+
+.property-card .card-footer {
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    padding: 1rem 1.5rem;
+}

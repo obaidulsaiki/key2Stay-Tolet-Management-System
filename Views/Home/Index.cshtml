@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Find Your Student Seat - Key2Stay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- =======================
+Hero Section
+======================= -->
+<section class="hero-section text-center py-5" style="background: url('@Url.Content("~/images/hero-bg.jpg")') center/cover no-repeat;">
+    <div class="container pt-5 mt-5">
+        <div class="hero-content text-white">
+            <h1 class="display-4 fw-bold">Your University Home Awaits</h1>
+            <p class="lead col-lg-8 mx-auto text-white-25">The easiest way for students in Bangladesh to find mess, hostels, and bachelor housing near campus.</p>
+
+            <!-- Search Form -->
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-10">
+                    <form class="search-form p-3 p-md-4 rounded-3 bg-light" asp-controller="Properties" asp-action="Browse" method="get">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-md-8">
+                                <input type="text" class="form-control form-control-lg" placeholder="Enter your university or area (e.g., Bashundhara, Dhanmondi)" name="locationQuery">
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    <i class="fas fa-search me-2" asp-controller = "Home"></i>Find a Seat
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =======================
+Why Choose Us Section
+======================= -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Designed for Student Life</h2>
+            <p class="text-muted">We focus on what matters most to students and bachelors.</p>
+        </div>
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 shadow-sm">
+                    <i class="fas fa-user-graduate fa-3x text-primary mb-3"></i>
+                    <h4 class="fw-bold">Student Friendly</h4>
+                    <p class="text-muted">Listings are specifically for students and bachelors. No more "Family Only" restrictions!</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 shadow-sm">
+                    <i class="fas fa-map-marker-alt fa-3x text-primary mb-3"></i>
+                    <h4 class="fw-bold">Near Your Campus</h4>
+                    <p class="text-muted">Filter properties by proximity to your university to save time and money on travel.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 shadow-sm">
+                    <i class="fas fa-coins fa-3x text-primary mb-3"></i>
+                    <h4 class="fw-bold">Budget Friendly</h4>
+                    <p class="text-muted">Find single seats, shared rooms, and affordable messes that perfectly fit a student's budget.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =======================
+How It Works Section
+======================= -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Get Your Seat in 3 Simple Steps</h2>
+        </div>
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="step-icon rounded-circle bg-primary text-white mb-3 d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.25rem;">1</div>
+                    <h4 class="fw-bold mt-3">Search Your Area</h4>
+                    <p class="text-muted">Enter your university to see available seats, rooms, and flats nearby.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="step-icon rounded-circle bg-primary text-white mb-3 d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.25rem;">2</div>
+                    <h4 class="fw-bold mt-3">Contact Owners</h4>
+                    <p class="text-muted">Directly message property owners to get details and schedule a visit.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="step-icon rounded-circle bg-primary text-white mb-3 d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 1.25rem;">3</div>
+                    <h4 class="fw-bold mt-3">Book Your Spot</h4>
+                    <p class="text-muted">Finalize your seat and get ready for the semester. It's that simple!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =======================
+Testimonials Section
+======================= -->
+<section class="py-5">
+    <div class="container content-section">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">What Students Are Saying</h2>
+        </div>
+        <div class="row testimonial-wrapper">
+            <div class="col-md-6 col-lg-4 mb-4 testimonial-item">
+                <div class="card testimonial-card h-100">
+                    <div class="card-body">
+                        <p class="fst-italic">"I was struggling to find a mess near my university. Key2Stay helped me find a perfect seat in just two days! Highly recommended."</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <h6 class="fw-bold mb-0">Rahim Ahmed</h6>
+                        <small class="text-muted">Student in Dhaka</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4 testimonial-item">
+                 <div class="card testimonial-card h-100">
+                    <div class="card-body">
+                        <p class="fst-italic">"As an owner, listing seats for students is great. I always find responsible tenants for my bachelor housing through this platform."</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <h6 class="fw-bold mb-0">Mr. Kabir</h6>
+                        <small class="text-muted">Owner in Bashundhara</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4 testimonial-item">
+                 <div class="card testimonial-card h-100">
+                    <div class="card-body">
+                        <p class="fst-italic">"The location filter is a lifesaver. Found a place just 10 minutes walk from my classes. No more traffic jams!"</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <h6 class="fw-bold mb-0">Sadia Islam</h6>
+                        <small class="text-muted">Student in Chittagong</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}

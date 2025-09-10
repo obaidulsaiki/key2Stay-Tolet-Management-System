@@ -1,0 +1,218 @@
+@model MyMvcApp.Models.Property
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    // These values are now correctly set by the HomeController
+    var wishlistedSeatIds = ViewBag.WishlistedSeatIds as List<int?> ?? new List<int?>();
+    var isPropertyWishlisted = (bool)ViewBag.IsPropertyWishlisted;
+
+    // Prepare map data for JavaScript
+    var hasLocation = Model.Latitude.HasValue && Model.Longitude.HasValue;
+    var latString = hasLocation ? Model.Latitude.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null";
+    var lngString = hasLocation ? Model.Longitude.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        .sticky-top-card { top: 20px; }
+        #map { height: 400px; border-radius: 0.375rem; }
+        /* Style for active (wishlisted) buttons */
+        .wishlist-btn.active, .wishlist-btn-main.active { 
+            background-color: #dc3545; 
+            color: white; 
+            border-color: #dc3545;
+        }
+    </style>
+}
+
+<div class="container my-5">
+    @if (TempData["SuccessMessage"] != null) { <div class="alert alert-success">@TempData["SuccessMessage"]</div> }
+    @if (TempData["ErrorMessage"] != null) { <div class="alert alert-danger">@TempData["ErrorMessage"]</div> }
+
+    <div class="row">
+        <!-- Left Column: Property Details -->
+        <div class="col-lg-7">
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow-lg mb-4" alt="@Model.Name" style="width: 100%; height: 400px; object-fit: cover;">
+            
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <h1 class="display-5 fw-bold mb-0">@Model.Name</h1>
+                    <p class="lead text-muted mb-0"><i class="fas fa-map-marker-alt me-2"></i>@Model.Location</p>
+                </div>
+                <span class="badge bg-primary fs-6">@Model.Category</span>
+            </div>
+            <hr>
+
+            <ul class="nav nav-tabs" id="propertyTab" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button">Description</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="location-tab" data-bs-toggle="tab" data-bs-target="#location" type="button">Location</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="owner-tab" data-bs-toggle="tab" data-bs-target="#owner" type="button">Owner Info</button></li>
+            </ul>
+
+            <div class="tab-content card p-4 border-top-0" id="propertyTabContent">
+                <div class="tab-pane fade show active" id="description" role="tabpanel"><p>@Model.Description</p></div>
+                <div class="tab-pane fade" id="location" role="tabpanel"><div id="map"></div></div>
+                <div class="tab-pane fade" id="owner" role="tabpanel">
+                    <p><strong>Name:</strong> @Model.User.Name</p>
+                    <p><strong>Contact:</strong> @Model.User.Number</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Booking/Seats Panel -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm sticky-top-card">
+
+                @if (Model.Category == "Family")
+                {
+                    <!-- RENT ENTIRE PROPERTY VIEW -->
+                    <div class="card-header bg-dark text-white"><h5 class="mb-0">Rent This Property</h5></div>
+                    <div class="card-body text-center">
+                        <p class="card-text">This property is available to be rented as a whole unit.</p>
+                        <h3 class="card-title fw-bold my-3">@Model.Price.ToString("N0") BDT / month</h3>
+                        
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("User"))
+                        {
+                            <div class="d-grid gap-2">
+                                <form asp-controller="Home" asp-action="BookProperty" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="propertyId" value="@Model.Id" />
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">Book Entire Property</button>
+                                </form>
+                                <button class="btn btn-outline-danger wishlist-btn-main @(isPropertyWishlisted ? "active" : "")" 
+                                        data-property-id="@Model.Id">
+                                    <i class="@(isPropertyWishlisted ? "fas" : "far") fa-heart me-2"></i>
+                                    @(isPropertyWishlisted ? "Remove from Wishlist" : "Add to Wishlist")
+                                </button>
+                            </div>
+                        }
+                        else
+                        {
+                            <a asp-controller="User" asp-action="Login" class="btn btn-primary btn-lg">Login to Book</a>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <!-- BOOK INDIVIDUAL SEATS VIEW -->
+                    <div class="card-header bg-dark text-white"><h5 class="mb-0">Available Seats</h5></div>
+                    <div class="list-group list-group-flush">
+                        @if (Model.Seats.Any())
+                        {
+                            foreach (var seat in Model.Seats)
+                            {
+                                var isWishlisted = wishlistedSeatIds.Contains(seat.Id);
+                                <div class="list-group-item">
+                                    <div class="row align-items-center">
+                                        <div class="col">
+                                            <h6 class="mb-1">@seat.SeatNumber</h6>
+                                            <p class="fw-bold mb-0">@seat.Price.ToString("N0") BDT</p>
+                                        </div>
+                                        <div class="col-auto text-end">
+                                            @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("User"))
+                                            {
+                                                <div class="btn-group">
+                                                    <form asp-controller="Home" asp-action="BookSeat" method="post" class="d-inline">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="seatId" value="@seat.Id" />
+                                                        <button type="submit" class="btn btn-primary btn-sm">Book</button>
+                                                    </form>
+                                                    <button class="btn btn-sm btn-outline-danger wishlist-btn @(isWishlisted ? "active" : "")" 
+                                                            data-seat-id="@seat.Id" 
+                                                            data-property-id="@Model.Id">
+                                                        <i class="@(isWishlisted ? "fas" : "far") fa-heart"></i>
+                                                    </button>
+                                                </div>
+                                            }
+                                            else 
+                                            { 
+                                                <a asp-controller="User" asp-action="Login" class="btn btn-primary btn-sm">Login to Book</a> 
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="list-group-item"><p class="text-center text-muted mb-0">No available seats.</p></div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        $(document).ready(function() {
+            // --- UNIFIED WISHLIST SCRIPT ---
+            function handleWishlistClick(btn) {
+                const propertyId = btn.data('property-id');
+                const seatId = btn.data('seat-id'); // This will be undefined for the main property button, which is correct
+
+                // Create a form dynamically to include the anti-forgery token
+                const form = $('<form method="post"></form>');
+                form.append('@Html.AntiForgeryToken()');
+                form.append(`<input type="hidden" name="propertyId" value="${propertyId}" />`);
+                
+                // Only add seatId if it exists
+                if (seatId) {
+                    form.append(`<input type="hidden" name="seatId" value="${seatId}" />`);
+                }
+
+                $.ajax({
+                    url: '@Url.Action("ToggleWishlist", "Home")', // Target the action in HomeController
+                    type: 'POST',
+                    data: form.serialize(),
+                    success: function(response) {
+                        if (response.success) {
+                            const icon = btn.find('i');
+                            btn.toggleClass('active', response.added);
+                            icon.toggleClass('fas far', response.added);
+
+                            // Update text only for the main button
+                            if(btn.hasClass('wishlist-btn-main')) {
+                                btn.html(response.added ? '<i class="fas fa-heart me-2"></i> Remove from Wishlist' : '<i class="far fa-heart me-2"></i> Add to Wishlist');
+                            }
+                        } else {
+                            alert('An error occurred while updating your wishlist.');
+                        }
+                    },
+                    error: function() {
+                        alert('A network error occurred. Please try again.');
+                    }
+                });
+            }
+
+            // Attach the click handler to BOTH button types
+            $('.wishlist-btn, .wishlist-btn-main').on('click', function() {
+                handleWishlistClick($(this));
+            });
+
+            // --- MAP INITIALIZATION SCRIPT ---
+            var mapInitialized = false;
+            $('#location-tab').on('shown.bs.tab', function () {
+                if (!mapInitialized && @hasLocation.ToString().ToLower()) {
+                    const lat = @latString;
+                    const lng = @lngString;
+                    
+                    var map = L.map('map').setView([lat, lng], 15);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors'
+                    }).addTo(map);
+                    
+                    L.marker([lat, lng]).addTo(map).bindPopup('@Html.Raw(Model.Name)');
+                    mapInitialized = true;
+                    
+                    // Invalidate size to ensure the map renders correctly inside the hidden tab
+                    setTimeout(function() { map.invalidateSize() }, 10); 
+                }
+            });
+        });
+    </script>
+}

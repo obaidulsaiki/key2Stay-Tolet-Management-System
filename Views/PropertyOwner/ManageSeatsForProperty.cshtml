@@ -1,0 +1,148 @@
+@model MyMvcApp.Models.Property
+@{
+    ViewData["Title"] = "Manage Seats for " + Model.Name;
+    Layout = "~/Views/Shared/_OwnerLayout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Manage Seats</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item"><a asp-action="MyProperties">My Properties</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol>
+
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-chair me-1"></i>
+                Seats for @Model.Name
+                <span class="badge bg-secondary ms-2">@Model.Seats.Count() Total</span>
+                <span class="badge bg-success">@Model.Seats.Count(s => s.IsAvailable) Available</span>
+            </div>
+            <button id="add-seat-btn" class="btn btn-primary btn-sm">
+                <i class="fas fa-plus-circle me-1"></i> Add New Seat
+            </button>
+        </div>
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <table class="table table-bordered table-striped" style="width:100%">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Seat Identifier</th>
+                        <th>Description</th>
+                        <th>Price (Monthly)</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Seats.Any())
+                    {
+                        @foreach (var seat in Model.Seats.OrderBy(s => s.SeatNumber))
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => seat.SeatNumber)</td>
+                                <td>@Html.DisplayFor(modelItem => seat.Description)</td>
+                                <td>@seat.Price.ToString("N0") BDT</td>
+                                <td>
+                                    @if (seat.IsAvailable)
+                                    {
+                                        <span class="badge bg-success">Available</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Booked</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-warning btn-sm edit-seat-btn" data-id="@seat.Id" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <form asp-action="DeleteSeat" asp-route-id="@seat.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this seat?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm" title="Delete">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                No seats have been added for this property yet. Click "Add New Seat" to get started.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Placeholder -->
+<div class="modal fade" id="seat-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add/Edit Seat</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="seat-modal-body"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const modal = new bootstrap.Modal(document.getElementById('seat-modal'));
+            const modalBody = $('#seat-modal-body');
+            const propertyId = @Model.Id;
+
+            function openModal(url) {
+                modalBody.load(url, function () { modal.show(); });
+            }
+
+            $('#add-seat-btn').on('click', function () {
+                openModal(`@Url.Action("AddOrEditSeat")?propertyId=${propertyId}`);
+            });
+
+            $('.edit-seat-btn').on('click', function () {
+                const seatId = $(this).data('id');
+                openModal(`@Url.Action("AddOrEditSeat")?propertyId=${propertyId}&seatId=${seatId}`);
+            });
+
+            modalBody.on('submit', '#seat-form', function (e) {
+                e.preventDefault();
+                const form = $(this);
+                $.ajax({
+                    url: form.attr('action'),
+                    type: form.attr('method'),
+                    data: form.serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            modal.hide();
+                            // --- THIS IS THE FIX ---
+                            window.location.href = '@Url.Action("ManageSeatsForProperty", new { id = Model.Id })';
+                        } else {
+                            modalBody.html(response);
+                        }
+                    },
+                    error: function () { alert("An error occurred."); }
+                });
+            });
+        });
+    </script>
+}
+

@@ -1,0 +1,226 @@
+@{
+    ViewData["Title"] = "About Us - Key2Stay";
+}
+
+<!-- Main Content -->
+<div class="about-us-page">
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center text-white">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold animate-on-load">Your Key to Student Housing</h1>
+            <p class="lead col-lg-8 mx-auto animate-on-load-delay">
+                Key2Stay was born from a simple idea: to make finding student and bachelor housing in Bangladesh simple, secure, and satisfying.
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 animate-on-scroll">
+                    <img src="https://placehold.co/600x400/3498db/ffffff?text=Our+Journey" 
+                         alt="A diverse group of students collaborating" 
+                         class="img-fluid rounded-3 shadow-lg">
+                </div>
+                <div class="col-lg-6 animate-on-scroll">
+                    <h2 class="fw-bold mb-3">Who We Are</h2>
+                    <p class="text-muted">
+                        We are a team of innovators, thinkers, and former students who have experienced the housing challenge firsthand. We understand the stress of finding a reliable place to live while focusing on your studies. That's why we built a platform dedicated entirely to the needs of students and property owners in the student housing market.
+                    </p>
+                    <p class="text-muted mt-3">
+                        Our platform is more than just a list of properties; it's a community built on trust and a bridge connecting students with verified owners.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-6 mb-4 animate-on-scroll">
+                    <div class="card h-100 p-4 border-0 shadow-sm">
+                         <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+                        <h3 class="fw-bold">Our Mission</h3>
+                        <p class="text-muted">
+                            To provide a seamless, secure, and efficient platform that empowers students to find their ideal home-away-from-home, and helps owners manage their properties with ease.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4 animate-on-scroll">
+                     <div class="card h-100 p-4 border-0 shadow-sm">
+                        <i class="fas fa-eye fa-3x text-primary mb-3"></i>
+                        <h3 class="fw-bold">Our Vision</h3>
+                        <p class="text-muted">
+                            To become the most trusted and comprehensive rental management platform in Bangladesh, revolutionizing the student and bachelor housing market through technology and a user-centric approach.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Our Values Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Our Core Values</h2>
+                <p class="text-muted">The principles that guide us every day.</p>
+            </div>
+            <div class="row text-center g-4">
+                <div class="col-md-4 animate-on-scroll">
+                    <div class="p-4">
+                        <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Trust & Safety</h4>
+                        <p class="text-muted">We prioritize verifying owners and listings to ensure a safe environment for our users.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-on-scroll">
+                     <div class="p-4">
+                        <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Simplicity</h4>
+                        <p class="text-muted">Our platform is designed to be intuitive and easy to use for everyone, tech-savvy or not.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-on-scroll">
+                     <div class="p-4">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Community</h4>
+                        <p class="text-muted">We're building a supportive community of students and owners to foster positive rental experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container animate-on-scroll">
+            <h2 class="fw-bold">Join the Key2Stay Community</h2>
+            <p class="lead col-lg-8 mx-auto mb-4">
+                Whether you're looking for a seat or listing a property, your journey starts here.
+            </p>
+            <a asp-controller="Properties" asp-action="Browse" class="btn btn-light btn-lg fw-bold me-2">Find a Property</a>
+            <a asp-controller="User" asp-action="Register" class="btn btn-outline-light btn-lg fw-bold">Become an Owner</a>
+        </div>
+    </section>
+</div>
+
+
+@section Styles {
+    <style>
+        /* General Styling */
+        .about-us-page {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            padding: 100px 0;
+            background: url('') center/cover no-repeat;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(44, 62, 80, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .text-primary {
+            color: #3498db !important;
+        }
+
+        .bg-primary {
+            background-color: #3498db !important;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+        
+        /* Animation Base Styles */
+        .animate-on-load, .animate-on-load-delay, .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .animate-on-load-delay {
+             transition-delay: 0.2s;
+        }
+
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card styles for Mission/Vision */
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // --- On-Load Animations for Hero ---
+            const heroElements = document.querySelectorAll('.animate-on-load, .animate-on-load-delay');
+            heroElements.forEach(el => {
+                setTimeout(() => { // Use a timeout to ensure styles are applied
+                    el.classList.add('is-visible');
+                }, 100);
+            });
+
+            // --- Scroll-Triggered Animations ---
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: stop observing once the element is visible
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+
+        });
+    </script>
+}
+

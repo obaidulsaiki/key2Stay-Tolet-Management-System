@@ -1,0 +1,44 @@
+/* ===================================
+   Authentication Card Styles 
+   (Used for Login & Register)
+====================================== */
+
+.auth-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.auth-card .navbar-brand {
+    color: #0d2c54 !important; /* A deep, professional blue from the layout */
+}
+
+/* Style for the input groups with icons */
+.input-group .form-control {
+    border-left: none; /* Remove border next to the icon */
+}
+
+.input-group .input-group-text {
+    background-color: #f8f9fa;
+    border-right: none;
+}
+
+/* Style for the show/hide password button */
+#togglePassword, #toggleConfirmPassword {
+    border-left: 0;
+    cursor: pointer;
+}
+
+/* Ensure focus styles look good */
+.form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: #86b7fe;
+}
+

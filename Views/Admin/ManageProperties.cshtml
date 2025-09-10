@@ -1,0 +1,120 @@
+@model IEnumerable<MyMvcApp.Models.Property>
+@{
+    ViewData["Title"] = "Manage Properties";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Manage Properties</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active">Manage Properties</li>
+    </ol>
+
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div><i class="fas fa-building me-1"></i>All System Properties</div>
+            <button id="add-property-btn" class="btn btn-primary btn-sm"><i class="fas fa-plus-circle me-1"></i> Add New Property</button>
+        </div>
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <table class="table table-bordered table-striped table-hover" style="width:100%">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Category</th>
+                        <th>Owner</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var prop in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => prop.Name)</td>
+                            <td>@Html.DisplayFor(modelItem => prop.Location)</td>
+                            <td><span class="badge bg-secondary">@prop.Category</span></td>
+                            <td>@Html.DisplayFor(modelItem => prop.User.Name)</td>
+                            <td class="text-center">
+                                @if (prop.Category != "Family")
+                                {
+                                    <a asp-action="ManageSeats" class="btn btn-info btn-sm" title="Manage Seats">
+                                        <i class="fas fa-chair"></i>
+                                    </a>
+                                }
+                                <button class="btn btn-warning btn-sm edit-property-btn" data-id="@prop.Id" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <form asp-action="DeleteProperty" asp-route-id="@prop.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure? Deleting a property will also delete its seats and bookings.');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm" title="Delete">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Placeholder -->
+<div class="modal fade" id="property-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add/Edit Property</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="property-modal-body"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const modal = new bootstrap.Modal(document.getElementById('property-modal'));
+            const modalBody = $('#property-modal-body');
+
+            function openModal(url) {
+                modalBody.load(url, function () { modal.show(); });
+            }
+
+            $('#add-property-btn').on('click', function () {
+                openModal('@Url.Action("AddOrEditProperty")');
+            });
+
+            $('.edit-property-btn').on('click', function () {
+                openModal(`@Url.Action("AddOrEditProperty")/${$(this).data('id')}`);
+            });
+
+            modalBody.on('submit', '#property-form', function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: $(this).attr('method'),
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            window.location.href = '@Url.Action("ManageProperties")';
+                        } else {
+                            modalBody.html(response);
+                        }
+                    },
+                    error: function () { alert("An error occurred."); }
+                });
+            });
+        });
+    </script>
+}

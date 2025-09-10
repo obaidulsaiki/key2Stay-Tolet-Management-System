@@ -1,0 +1,74 @@
+/* ===================================
+   Authentication Page Styles (Login/Register)
+====================================== */
+
+/* This removes the top padding from the main layout, since this page doesn't have the navbar */
+body {
+    padding-top: 0 !important; 
+    background-color: #fff;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Left Side (Image) --- */
+.auth-image-side {
+    background-image: linear-gradient(rgba(13, 44, 84, 0.5), rgba(13, 44, 84, 0.5)), url('https://images.pexels.com/photos/269077/pexels-photo-269077.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+
+/* --- Right Side (Form) --- */
+.auth-form-side {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.auth-form-side .navbar-brand {
+    color: #0d2c54 !important;
+}
+
+.auth-form-side .form-control {
+    padding: 0.75rem 1rem;
+    height: 48px;
+    border-radius: 0.5rem;
+}
+
+.auth-form-side .input-group-text {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.auth-form-side .btn-primary {
+    padding: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    background-color: #007bff;
+    border-color: #007bff;
+    transition: all 0.3s ease;
+}
+
+.auth-form-side .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+

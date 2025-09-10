@@ -1,0 +1,253 @@
+/* ===================================
+   Homepage Specific Styles
+====================================== */
+
+/* --- Animation Keyframes --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(rgba(13, 44, 84, 0.7), rgba(13, 44, 84, 0.7)), url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+    background-size: cover;
+    padding: 140px 0;
+    margin-top: -76px; /* Pulls the section up to fill space left by navbar padding */
+}
+
+/* Animate Hero Content */
+.hero-section .display-3,
+.hero-section .lead {
+    opacity: 0; /* Start hidden */
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero-section .lead {
+    animation-delay: 0.2s; /* Stagger the animation */
+}
+
+.hero-section .display-3 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.search-form {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    opacity: 0; /* Start hidden */
+    animation: fadeInUp 0.8s ease-out 0.4s forwards; /* Stagger the animation */
+}
+
+/* --- Info Cards (Why Choose Us) --- */
+.info-card {
+    border: none;
+    background-color: #f8f9fa; /* A very light grey */
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Animation */
+    opacity: 0;
+    animation: fadeInUp 0.7s ease-out forwards;
+    animation-delay: 0.6s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+
+/* --- How It Works Section --- */
+.step-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    /* Animation */
+    opacity: 0;
+    animation: fadeInUp 0.7s ease-out forwards;
+    animation-delay: 0.8s;
+}
+
+/* --- Testimonial Cards --- */
+.testimonial-card {
+    border: 1px solid #e9ecef;
+    border-left: 5px solid #007bff;
+    border-radius: 10px;
+    background-color: #fff;
+    /* Animation */
+    opacity: 0;
+    animation: fadeInUp 0.7s ease-out forwards;
+    animation-delay: 1s;
+}
+/* ===================================
+   Homepage Specific Styles
+====================================== */
+
+/* --- Animation Keyframes --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(rgba(13, 44, 84, 0.7), rgba(13, 44, 84, 0.7)), url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center;
+    background-size: cover;
+    padding: 140px 0;
+    margin-top: -76px; /* Pulls the section up to fill space left by navbar padding */
+}
+
+/* Animate Hero Content */
+.hero-section .display-3,
+.hero-section .lead {
+    opacity: 0; /* Start hidden */
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero-section .lead {
+    animation-delay: 0.2s; /* Stagger the animation */
+}
+
+.hero-section .display-3 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.search-form {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    opacity: 0; /* Start hidden */
+    animation: fadeInUp 0.8s ease-out 0.4s forwards; /* Stagger the animation */
+}
+
+/* --- Info Cards (Why Choose Us) --- */
+.info-card {
+    border: none;
+    background-color: #f8f9fa; /* A very light grey */
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Animation */
+    opacity: 0;
+    animation: fadeInUp 0.7s ease-out forwards;
+    animation-delay: 0.6s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+
+/* --- How It Works Section --- */
+
+.how-it-works-step {
+    /* Added a wrapper class for easier animation targeting */
+    opacity: 0;
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* Staggering the animation for each step */
+.how-it-works-step:nth-child(1) { animation-delay: 0.2s; }
+.how-it-works-step:nth-child(2) { animation-delay: 0.4s; }
+.how-it-works-step:nth-child(3) { animation-delay: 0.6s; }
+
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    transition: transform 0.3s ease, background-color 0.3s ease; /* Added transition for hover */
+}
+
+.how-it-works-step:hover .step-icon {
+    transform: scale(1.1) rotate(10deg); /* Makes the icon pop on hover */
+    background-color: #0056b3;
+}
+
+
+/* --- Testimonial Cards --- */
+.testimonial-card-wrapper {
+    /* Added a wrapper class for easier animation targeting */
+    opacity: 0;
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* Staggering the animation for each testimonial */
+.testimonial-card-wrapper:nth-child(1) { animation-delay: 0.8s; }
+.testimonial-card-wrapper:nth-child(2) { animation-delay: 1.0s; }
+.testimonial-card-wrapper:nth-child(3) { animation-delay: 1.2s; }
+
+.testimonial-card {
+    border: 1px solid #e9ecef;
+    border-left: 5px solid #007bff;
+    border-radius: 10px;
+    background-color: #fff;
+    position: relative; /* Needed for the pseudo-element */
+    overflow: hidden; /* Keeps the quote icon contained */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Stylish quote icon in the background */
+.testimonial-card::before {
+    content: '\f10d'; /* Font Awesome quote-left icon */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 5rem;
+    color: #e9ecef;
+    opacity: 0.5;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.testimonial-card:hover::before {
+    color: #dbe9ff;
+}
+
+.testimonial-card .card-body,
+.testimonial-card .card-footer {
+    position: relative;
+    z-index: 2; /* Ensures text is above the quote icon */
+}
+
+
+

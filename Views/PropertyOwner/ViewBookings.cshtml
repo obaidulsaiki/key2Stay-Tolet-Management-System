@@ -1,0 +1,90 @@
+@model IEnumerable<MyMvcApp.Models.Booking>
+
+@{
+    ViewData["Title"] = "View Bookings";
+    Layout = "~/Views/Shared/_OwnerLayout.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">View Bookings</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+        <li class="breadcrumb-item active">View Bookings</li>
+    </ol>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <i class="fas fa-book-open me-1"></i>
+            All Bookings for Your Properties
+        </div>
+        <div class="card-body">
+             @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <table class="table table-bordered table-striped" style="width:100%">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Property</th>
+                        <th>Seat</th>
+                        <th>Booked By</th>
+                        <th>Contact</th>
+                        <th>Booking Date</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => booking.Property.Name)</td>
+                            <td>@Html.DisplayFor(modelItem => booking.Seat.SeatNumber)</td>
+                            <td>@Html.DisplayFor(modelItem => booking.User.Name)</td>
+                            <td>@Html.DisplayFor(modelItem => booking.User.Email)</td>
+                            <td>@booking.BookingDate.ToString("dd MMM, yyyy")</td>
+                            <td>
+                                @{
+                                    var status = booking.Status;
+                                    var badgeClass = "bg-secondary";
+                                    if (status == "Confirmed") { badgeClass = "bg-success"; }
+                                    else if (status == "Pending") { badgeClass = "bg-warning text-dark"; }
+                                    else if (status == "Cancelled") { badgeClass = "bg-danger"; }
+                                }
+                                <span class="badge @badgeClass">@status</span>
+                            </td>
+                            <td class="text-center">
+                                <div class="dropdown">
+                                    <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" id="dropdownMenuButton-@booking.Id" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Change Status
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton-@booking.Id">
+                                        <li>
+                                            <form asp-action="ChangeBookingStatus" method="post">
+                                                <input type="hidden" name="bookingId" value="@booking.Id" />
+                                                <input type="hidden" name="newStatus" value="Confirmed" />
+                                                <button type="submit" class="dropdown-item">Confirm</button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="ChangeBookingStatus" method="post">
+                                                <input type="hidden" name="bookingId" value="@booking.Id" />
+                                                <input type="hidden" name="newStatus" value="Cancelled" />
+                                                <button type="submit" class="dropdown-item text-danger">Cancel</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

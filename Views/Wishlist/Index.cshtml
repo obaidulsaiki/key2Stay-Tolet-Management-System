@@ -1,0 +1,78 @@
+@model IEnumerable<MyMvcApp.Models.WishlistItem>
+@{
+    ViewData["Title"] = "My Wishlist";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h1 class="display-4 mb-4">My Wishlist</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <h4 class="alert-heading">Your wishlist is empty!</h4>
+            <p>You haven't added any properties or seats yet. Start browsing to find your next stay.</p>
+            <hr>
+            <a asp-controller="Home" asp-action="Browse" class="btn btn-primary">Browse Properties</a>
+        </div>
+    }
+    else
+    {
+        <div class="list-group shadow-sm">
+            @foreach (var item in Model)
+            {
+                // --- FIX: This logic safely gets the property details, whether a seat or the whole property is wishlisted ---
+                var property = item.Seat?.Property ?? item.Property;
+                if (property == null)
+                {
+                    // This is a safeguard to prevent errors if data is somehow inconsistent.
+                    continue;
+                }
+
+                <div class="list-group-item list-group-item-action mb-2 border-start-0 border-end-0 p-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            <a asp-controller="Home" asp-action="PropertyDetails" asp-route-id="@property.Id">
+                                <img src="@property.ImageUrl" class="img-fluid rounded" alt="@property.Name" style="height: 100px; width: 100%; object-fit: cover;">
+                            </a>
+                        </div>
+                        <div class="col-md-7">
+                            <h5 class="mb-1">
+                                <a asp-controller="Home" asp-action="PropertyDetails" asp-route-id="@property.Id" class="text-decoration-none text-dark stretched-link">
+                                    @property.Name
+                                </a>
+                            </h5>
+                            <p class="mb-1 text-muted"><i class="fas fa-map-marker-alt me-2"></i>@property.Location</p>
+                            @if (item.SeatId.HasValue && item.Seat != null)
+                            {
+                                // --- Display for a specific SEAT ---
+                                <span class="badge bg-info text-dark">Seat: @item.Seat.SeatNumber</span>
+                                <span class="fw-bold ms-2">@item.Seat.Price.ToString("N0") BDT</span>
+                            }
+                            else
+                            {
+                                // --- Display for an ENTIRE PROPERTY ---
+                                <span class="badge bg-success">Entire Property</span>
+                                <span class="fw-bold ms-2">@property.Price.ToString("N0") BDT / month</span>
+                            }
+                        </div>
+                        <div class="col-md-3 text-end" style="position: relative; z-index: 2;">
+                             <form asp-controller="Wishlist" asp-action="Remove" asp-route-id="@item.Id" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash-alt me-1"></i> Remove
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+

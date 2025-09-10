@@ -1,0 +1,200 @@
+@model IEnumerable<MyMvcApp.Models.Property>
+@{
+    ViewData["Title"] = "Browse Properties";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        /* Custom styles for a cleaner look */
+        .filter-card {
+            position: sticky;
+            top: 80px; /* Adjust based on your fixed navbar height */
+        }
+        .property-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .property-card {
+            transition: transform 0.2s ease-in-out;
+            display: none; /* Initially hide all cards for pagination */
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+}
+
+<div class="container my-5">
+    <div class="row">
+
+        <!-- Left Column: Filters -->
+        <div class="col-lg-3">
+            <div class="card shadow-sm filter-card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filters</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Search Filter -->
+                    <div class="mb-4">
+                        <label for="searchInput" class="form-label fw-bold">Search by Name or Location</label>
+                        <input type="text" id="searchInput" class="form-control" placeholder="e.g., Green Valley...">
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="mb-4">
+                        <label for="priceRange" class="form-label fw-bold">Price Range</label>
+                        <input type="range" class="form-range" min="0" max="50000" step="1000" id="priceRange" value="50000">
+                        <div class="text-center">Max Price: <span id="priceValue">50000</span> BDT</div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Category</label>
+                        <div class="form-check">
+                            <input class="form-check-input category-filter" type="radio" name="category" id="catAll" value="all" checked>
+                            <label class="form-check-label" for="catAll">All</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input category-filter" type="radio" name="category" id="catBachelor" value="Bachelor">
+                            <label class="form-check-label" for="catBachelor">Bachelor</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input category-filter" type="radio" name="category" id="catFamily" value="Family">
+                            <label class="form-check-label" for="catFamily">Family</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input category-filter" type="radio" name="category" id="catSublet" value="Sublet">
+                            <label class="form-check-label" for="catSublet">Sublet</label>
+                        </div>
+                         <div class="form-check">
+                            <input class="form-check-input category-filter" type="radio" name="category" id="catHostel" value="Hostel">
+                            <label class="form-check-label" for="catHostel">Hostel</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Property Listings & Pagination -->
+        <div class="col-lg-9">
+            <div id="no-results" class="text-center py-5" style="display: none;">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h4>No Properties Found</h4>
+                <p>Try adjusting your search filters to find what you're looking for.</p>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="property-list">
+                @foreach (var prop in Model)
+                {
+                    <div class="col property-card" 
+                         data-name="@prop.Name.ToLower()" 
+                         data-location="@prop.Location.ToLower()" 
+                         data-price="@prop.Price"
+                         data-category="@prop.Category">
+                        <div class="card h-100 shadow-sm">
+                            <img src="@prop.ImageUrl" class="card-img-top" alt="@prop.Name">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">@prop.Name</h5>
+                                <p class="card-text text-muted small mb-2"><i class="fas fa-map-marker-alt me-1"></i>@prop.Location</p>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fw-bold fs-5 text-primary">@prop.Price.ToString("N0") <small class="fw-normal">BDT/month</small></span>
+                                        @if (prop.Category == "Bachelor" || prop.Category == "Hostel")
+                                        {
+                                            <span class="badge bg-success">@prop.Seats.Count(s => s.IsAvailable) Seats Available</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-0 p-3">
+                                <a asp-action="PropertyDetails" asp-controller="Home" asp-route-id="@prop.Id" class="btn btn-primary w-100">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            
+            <!-- Pagination -->
+            <nav class="mt-5" id="pagination-nav" style="display: none;">
+                <ul class="pagination justify-content-center" id="pagination">
+                    <!-- Pagination links will be generated by JavaScript -->
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const itemsPerPage = 9; // 3 rows of 3 cards = 9
+            let currentPage = 1;
+
+            function applyFiltersAndPagination() {
+                const searchText = $('#searchInput').val().toLowerCase();
+                const maxPrice = parseInt($('#priceRange').val());
+                const selectedCategory = $('input.category-filter:checked').val();
+
+                let filteredCards = $('.property-card').filter(function () {
+                    const name = $(this).data('name');
+                    const location = $(this).data('location'); // Get location data
+                    const price = parseInt($(this).data('price'));
+                    const category = $(this).data('category').toString().toLowerCase();
+
+                    // THIS IS THE FIX: Check for search text in EITHER name OR location
+                    const searchMatch = searchText === '' || name.includes(searchText) || location.includes(searchText);
+                    const priceMatch = price <= maxPrice;
+                    const categoryMatch = selectedCategory === 'all' || category === selectedCategory.toLowerCase();
+                    
+                    return searchMatch && priceMatch && categoryMatch;
+                });
+
+                const totalItems = filteredCards.length;
+                
+                if(totalItems === 0){
+                    $('#no-results').show();
+                    $('#pagination-nav').hide();
+                } else {
+                    $('#no-results').hide();
+                    $('#pagination-nav').show();
+                }
+
+                const totalPages = Math.ceil(totalItems / itemsPerPage);
+                
+                $('.property-card').hide();
+                filteredCards.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).show();
+
+                $('#pagination').empty();
+                if (totalPages > 1) {
+                    for (let i = 1; i <= totalPages; i++) {
+                        const liClass = (i === currentPage) ? 'page-item active' : 'page-item';
+                        $('#pagination').append(`<li class="${liClass}"><a class="page-link" href="#">${i}</a></li>`);
+                    }
+                }
+            }
+
+            // Price slider value display
+            $('#priceRange').on('input', function() {
+                $('#priceValue').text($(this).val());
+            });
+
+            // Event listeners for filters
+            $('#searchInput, #priceRange, .category-filter').on('input change', function() {
+                currentPage = 1; // Reset to first page on any filter change
+                applyFiltersAndPagination();
+            });
+            
+            // Event listener for pagination clicks
+            $('#pagination').on('click', 'a', function(e) {
+                e.preventDefault();
+                currentPage = parseInt($(this).text());
+                applyFiltersAndPagination();
+                 $('html, body').animate({ scrollTop: 0 }, 'fast');
+            });
+
+            // Initial load
+            applyFiltersAndPagination();
+        });
+    </script>
+}
+
