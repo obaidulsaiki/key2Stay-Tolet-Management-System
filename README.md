@@ -33,13 +33,13 @@ The platform is divided into three primary user roles, each with a dedicated set
 
 ## 🛠️ Technology Stack
 
-- **Backend**: C#, ASP.NET Core MVC, Entity Framework Core  
-- **Frontend**: HTML5, CSS3, JavaScript  
-- **Database**: SQL Server / MySQL  
-- **Security**: ASP.NET Identity (Authentication & RBAC)  
-- **Real-time Features**: SignalR (instant notifications)  
-- **Development Tools**: Visual Studio 2022, Git  
-- **Deployment**: Microsoft Azure  
+- **Backend**: `C#`, `ASP.NET Core MVC`, `Entity Framework Core`  
+- **Frontend**: `HTML`, `CSS`, `JavaScript` (with `Bootstrap`)  
+- **Database**: `SQL Server`, `MySQL`  
+- **Security**: `ASP.NET Identity` (Authentication & Role-Based Access Control)  
+- **Real-time Features**: `Email Service - SMTP configuration` (reset token generation)
+- **Development Tools**: `Visual Studio 2022`, `Git`  
+- **Deployment**: `Microsoft Azure` 
 
 ---
 
